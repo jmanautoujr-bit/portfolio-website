@@ -1,0 +1,460 @@
+/* ==========================================================================
+   COLOR PALETTE & GLOBAL VARIABLES
+   Change the values here and the whole site updates — this is the easiest
+   place to start customizing colors.
+
+   This palette is a "dark bookend" design: the header and footer are a deep
+   charcoal, the middle sections are white/cream, and a warm orange accent
+   ties it together — a nod to graffiti/hip-hop energy without going neon.
+   ========================================================================== */
+:root {
+  --color-bg: #ffffff;          /* main page background (About / Projects / Contact) */
+  --color-bg-alt: #f7f5f2;      /* warm off-white for alternating sections */
+  --color-dark: #16151a;        /* near-black, used for header/footer bookends */
+  --color-dark-alt: #211f26;    /* slightly lighter near-black, for borders on dark bg */
+  --color-text: #1c1b1f;        /* main body text color */
+  --color-text-muted: #6b6870;  /* softer gray text for descriptions */
+  --color-on-dark: #f4f2ee;     /* off-white text used on the dark header/footer */
+  --color-on-dark-muted: #a6a2ad; /* muted gray text used on the dark header/footer */
+  --color-accent: #ff6a3d;      /* warm orange accent — links, underlines, highlights */
+  --color-accent-hover: #e04e22;/* darker orange for hover states */
+  --color-border: #e8e5e0;      /* light border/divider color on white sections */
+
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* bold headings */
+  --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* body text */
+
+  --max-width: 800px;           /* controls how wide the content area gets on large screens */
+}
+
+/* ==========================================================================
+   RESET / BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* makes width/padding math predictable */
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The .container class centers content and keeps it from stretching
+   edge-to-edge on wide screens. Used inside every section. */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;      /* centers horizontally */
+  padding: 0 24px;      /* breathing room on the sides for small screens */
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase label shown above each section title (e.g. "01 — About").
+   Gives the page an editorial/designed feel instead of plain stacked headings. */
+.kicker {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   HEADER (dark bookend)
+   ========================================================================== */
+.site-header {
+  position: relative;   /* lets the photo + overlay position themselves against this box */
+  overflow: hidden;      /* keeps the photo from spilling outside the header's rounded edges */
+  background-color: var(--color-dark); /* fallback color while the photo loads */
+  color: var(--color-on-dark);
+  /* aspect-ratio (instead of a fixed min-height) ties the header's height to
+     its width using a fixed ratio, so the SAME percentage of the photo is
+     visible no matter how wide the browser window is — a fixed pixel height
+     would show less of the photo (more "zoomed in") on wider windows. */
+  aspect-ratio: 7 / 5;
+  min-height: 500px; /* floor, in case the window is unusually narrow */
+  display: flex;
+  align-items: center;
+  padding: 110px 0 72px;
+  text-align: center;
+}
+
+/* The headshot itself, spanning the header edge-to-edge (full width, full height,
+   sharply cropped — no dark bars on the sides). Because the photo is a tall
+   portrait and the header is wide, filling the width zooms in a lot vertically;
+   the header's min-height above is tall enough that the visible crop window
+   still comfortably includes the whole head. object-position controls where
+   that crop window sits vertically — increase the % to reveal more of the
+   bottom of the photo (chin/shoulders), decrease it to reveal more of the top. */
+.header-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%; /* measured directly from the photo: keeps the crop window on the head, not the shoulders/chest */
+  z-index: 0;
+}
+
+/* Dark gradient over the photo so the white text on top stays easy to read */
+.header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 21, 26, 0.55) 0%,
+    rgba(22, 21, 26, 0.75) 55%,
+    rgba(22, 21, 26, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+/* Header text needs to sit above the photo + overlay (which are both position: absolute) */
+.site-header .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.site-header h1 {
+  font-size: 3.25rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.tagline {
+  color: var(--color-on-dark-muted);
+  font-size: 1.15rem;
+  max-width: 520px;
+  margin: 0 auto 40px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav a {
+  color: var(--color-on-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border-radius: 999px; /* pill-shaped nav links */
+  border: 1px solid var(--color-dark-alt);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav a:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+/* ==========================================================================
+   PROJECT (CASE STUDY) PAGE HEADER
+   A simpler dark header used on individual project pages — no photo banner,
+   just a back link, title, and subtitle.
+   ========================================================================== */
+.project-header {
+  background-color: var(--color-dark);
+  color: var(--color-on-dark);
+  padding: 64px 0 56px;
+  text-align: left;
+}
+
+.project-header h1 {
+  font-size: 2.25rem;
+  margin-bottom: 12px;
+}
+
+.project-header .tagline {
+  margin: 0; /* the homepage tagline is centered with auto margins; here it's left-aligned */
+  max-width: 640px;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.back-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.back-link-bottom {
+  margin-top: 32px;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SECTIONS (shared spacing for About / Projects / Contact)
+   ========================================================================== */
+.section {
+  padding: 72px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+.section p {
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+
+.section p + p {
+  margin-top: 16px; /* spacing between the two About paragraphs */
+}
+
+/* Alternate background on the Projects section just to add a little visual rhythm */
+#projects {
+  background-color: var(--color-bg-alt);
+}
+
+/* ==========================================================================
+   PROJECT CARDS
+   .card-grid arranges cards in a responsive grid: as many 220px+ columns
+   as will fit, wrapping automatically on smaller screens.
+   ========================================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+  align-items: start; /* stops short cards from stretching to match a taller (expanded) neighbor */
+}
+
+.card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent); /* accent stripe to give each card a bit of edge */
+  border-radius: 8px;
+  padding: 24px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -12px rgba(22, 21, 26, 0.25);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+/* Small label under a card's title, e.g. the specific engagement/product name */
+.card-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: -4px;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   CASE STUDY CONTENT
+   Shared typography for the full write-up on a dedicated project page
+   (see project-ai-regulatory-compliance.html).
+   ========================================================================== */
+.case-study-content h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.case-study-content h4:first-child {
+  margin-top: 0;
+}
+
+/* Sub-headings nested inside a larger section (e.g. under "Project execution") */
+.case-study-content h5 {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.case-study-content p {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  max-width: 640px;
+  margin-bottom: 12px;
+}
+
+.case-study-content ul {
+  margin: 0 0 12px 20px;
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+
+.case-study-content li {
+  margin-bottom: 8px;
+}
+
+/* Project summary key/value list, laid out as a compact two-column grid */
+.project-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  row-gap: 8px;
+  font-size: 0.9rem;
+}
+
+.project-summary div {
+  display: contents; /* lets the dt/dd inside line up in the parent grid's columns */
+}
+
+.project-summary dt {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.project-summary dd {
+  color: var(--color-text-muted);
+}
+
+.card-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   CONTACT SECTION
+   ========================================================================== */
+.contact-email {
+  margin-top: 20px;
+}
+
+.contact-email a {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 2px;
+}
+
+.contact-email a:hover {
+  color: var(--color-accent);
+}
+
+.social-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.social-links a {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.social-links a:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   FOOTER (dark bookend, matches header)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-dark);
+  color: var(--color-on-dark-muted);
+  padding: 32px 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE / MOBILE STYLES
+   Below 600px wide (most phones), reduce padding and font sizes so
+   everything stays comfortable to read and tap.
+   ========================================================================== */
+@media (max-width: 600px) {
+  .site-header {
+    /* On narrow phone screens, drop the aspect-ratio and use a fixed height
+       instead. Because that height is taller than the width alone would
+       produce, the photo ends up HEIGHT-constrained instead of width-
+       constrained — meaning the browser shows the photo's full height
+       (top of head to bottom of jacket) with zero vertical cropping,
+       only trimming a bit off the left/right edges of the shoulders. */
+    aspect-ratio: unset;
+    min-height: 620px;
+    padding: 72px 0 48px;
+  }
+
+  .site-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section h2 {
+    font-size: 1.6rem;
+  }
+
+  .nav {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+  This is the ONE html page for the whole site.
+  It's split into sections with <header>, <section>, and <footer> tags.
+  Each section has an id (like id="about") so the nav links can jump to it.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This meta tag tells mobile browsers to use the actual device width,
+       instead of pretending to be a wide desktop screen. Required for responsive sites. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jose "JR" Manautou — Portfolio</title>
+
+  <!-- Google Fonts: Poppins (bold, for headings/name) + Inter (clean, for body text).
+       Loaded from Google's CDN so we don't need to store font files ourselves. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Link to our external stylesheet. All the visual styling lives in styles.css -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============
+       This is the very top of the page: name, tagline, and a small nav menu
+       that links down to the other sections on the same page. -->
+  <header class="site-header">
+    <!-- Full-width background photo. Swap the src to use a different image file.
+         It's positioned behind the text via CSS (position: absolute), and the
+         .header-overlay div below darkens it so the white text stays readable. -->
+    <img src="Headshot.png" alt="Portrait of Jose &quot;JR&quot; Manautou" class="header-bg-photo" />
+    <div class="header-overlay"></div>
+
+    <div class="container">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Jose "JR" Manautou</h1>
+      <p class="tagline">Operations &amp; manufacturing leader turning ambitious goals into practical, executable plans.</p>
+
+      <!-- These links use "#id" to scroll to sections further down the same page -->
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <p class="kicker">01 — About</p>
+        <h2>About</h2>
+        <p>
+          Jose "JR" Manautou here. I've spent the last 19+ years leading operations and
+          manufacturing in biopharma and medical device environments — industries where precision
+          isn't optional and the details actually matter. My work is building teams that perform,
+          fixing systems that don't, and turning big plans into things that get done on the floor.
+          I like living at the intersection of strategy and execution, where people, process, and
+          ideas actually come together.
+        </p>
+        <p>
+          When I'm off the clock: hip-hop head at heart, self-proclaimed craft beer aficionado, and
+          currently deep in a rabbit hole on where AI is headed. Most of all, I love traveling with
+          my wife, cooking, and being present with my two boys.
+        </p>
+        <p>
+          This site is where it all comes together — the leadership, the curiosity, and the
+          projects still shaping me.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION ============
+         Each "card" below is a self-contained block: a title, a short blurb,
+         and a link. Copy/paste a whole <article class="card"> block to add more. -->
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="kicker">02 — Projects</p>
+        <h2>Projects</h2>
+
+        <div class="card-grid">
+
+          <!-- Project card 1 -->
+          <article class="card">
+            <h3>Applying AI to Regulatory Compliance Readiness</h3>
+            <p class="card-subtitle">QualityAssured AI Regulatory Gap Assessment</p>
+            <p>
+              Partnered with QualityAssured AI on a case study exploring how AI-powered document
+              analysis could support regulatory compliance readiness in an FDA-regulated
+              medical-device environment — reviewing 47 SOPs and quality documents and turning the
+              findings into leadership-ready recommendations.
+            </p>
+            <a href="project-ai-regulatory-compliance.html" class="card-link">Read full case study &rarr;</a>
+          </article>
+
+          <!-- Project card 2 -->
+          <article class="card">
+            <h3>Implementing the QT9 Electronic Quality Management System</h3>
+            <p class="card-subtitle">NeXtGen Biologics</p>
+            <p>
+              Led the phased implementation and operational adoption of QT9 at NeXtGen Biologics,
+              replacing manually managed quality processes with a centralized electronic system —
+              starting with controlled documents and training, and laying the foundation for CAPA,
+              change control, and nonconformance management.
+            </p>
+            <a href="project-qt9-eqms-implementation.html" class="card-link">Read full case study &rarr;</a>
+          </article>
+
+          <!-- Project card 3 -->
+          <article class="card">
+            <h3>New Facility Design, Build-Out, and Operational Relocation</h3>
+            <p class="card-subtitle">NeXtGen Biologics</p>
+            <p>
+              As Senior Manager, Operations &amp; Manufacturing, led the operational planning and
+              execution behind transitioning a regulated medical-device facility — from design and
+              construction oversight through equipment relocation, managed end-to-end through the
+              company's change-control process.
+            </p>
+            <a href="project-facility-relocation.html" class="card-link">Read full case study &rarr;</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <p class="kicker">03 — Contact</p>
+        <h2>Contact</h2>
+        <p>Want to get in touch? Reach out below.</p>
+
+        <p class="contact-email">
+          <a href="mailto:jmanautoujr@gmail.com">jmanautoujr@gmail.com</a>
+        </p>
+
+        <!-- Social links row. Add more <li> entries here if you want additional profiles later. -->
+        <ul class="social-links">
+          <li><a href="https://www.linkedin.com/in/jose-manautou-jr/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Jose "JR" Manautou. Built as a practice project.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
